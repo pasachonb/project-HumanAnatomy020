@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Anatomy | หน้าแรก</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: #f4faff;
+    color: #24445f;
+}
+
+/* เมนูด้านบน */
+header {
+    width: 100%;
+    padding: 18px 8%;
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(35,100,150,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    color: #218bc4;
+}
+
+.logo span {
+    color: #24445f;
+}
+
+nav a {
+    text-decoration: none;
+    color: #45647b;
+    margin-left: 28px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #159bd5;
+}
+
+/* ส่วนหน้าแรก */
+.hero {
+    min-height: 620px;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #e8f7ff, #f8fcff, #d9f1ff);
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 570px;
+}
+
+.tag {
+    display: inline-block;
+    background: #d5f0ff;
+    color: #168ac0;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.3;
+    color: #164d70;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #219bd1;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #617d91;
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #27a9e0, #187fc1);
+    color: white;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0 8px 20px rgba(35,145,205,0.25);
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(35,145,205,0.35);
+}
+
+/* ภาพประกอบด้านขวา */
+.hero-image {
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #c9edff, #eaf8ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(53,145,190,0.15);
+}
+
+.hero-image::before {
+    content: "";
+    width: 310px;
+    height: 310px;
+    border: 2px dashed #8dcdeb;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.anatomy-symbol {
+    font-size: 165px;
+    z-index: 1;
+    filter: drop-shadow(0 12px 10px rgba(35,100,150,0.15));
+}
+
+.circle {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 5px 20px rgba(40,120,160,0.12);
+}
+
+.circle.one {
+    top: 35px;
+    right: 35px;
+}
+
+.circle.two {
+    bottom: 45px;
+    left: 15px;
+}
+
+.circle.three {
+    bottom: 25px;
+    right: 65px;
+}
+
+/* ส่วนแนะนำ */
+.section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    color: #164d70;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #71899b;
+    margin-bottom: 45px;
+    font-size: 16px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(40,100,140,0.07);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(40,100,140,0.12);
+}
+
+.feature-icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: #218bc4;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #71899b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ส่วนเชิญชวน */
+.learn {
+    margin: 20px 8% 75px;
+    padding: 55px 25px;
+    border-radius: 25px;
+    text-align: center;
+    background: linear-gradient(120deg, #168bc5, #55c1e9);
+    color: white;
+}
+
+.learn h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.learn p {
+    margin-bottom: 25px;
+    color: #e8f8ff;
+}
+
+.learn a {
+    display: inline-block;
+    background: white;
+    color: #168bc5;
+    padding: 13px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.learn a:hover {
+    background: #e5f7ff;
+    transform: scale(1.04);
+}
+
+/* ส่วนท้าย */
+footer {
+    background: #164d70;
+    color: #d9effb;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* รองรับโทรศัพท์ */
+@media (max-width: 850px) {
+    header {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-image {
+        width: 300px;
+        height: 300px;
+    }
+
+    .hero-image::before {
+        width: 220px;
+        height: 220px;
+    }
+
+    .anatomy-symbol {
+        font-size: 115px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- เมนู -->
+<header>
+    <div class="logo">HUMAN <span>ANATOMY</span></div>
+<nav>
+            <a href="index.html">หน้าหลัก</a>
+            <a href="anatomy.html">แบบจำลองร่างกายมนุษย์ 3 มิติ</a>
+            <a href="knowledge.html">ความรู้เกี่ยวกับร่างกาย</a>
+            <a href="compare.html">เปรียบเทียบอวัยวะ</a>
+            <a href="vocabulary.html">โรคในร่างกาย</a>
+        </nav>
+</header>
+
+<!-- หน้าแรก -->
+<section class="hero">
+
+    <div class="hero-text">
+        <div class="tag">WELCOME TO HUMAN ANATOMY</div>
+
+        <h1>
+            เรียนรู้ร่างกายมนุษย์<br>
+            <span>ในรูปแบบ 3 มิติ</span>
+        </h1>
+
+        <p>
+            เปิดประสบการณ์การเรียนรู้กายวิภาคศาสตร์
+            ศึกษาอวัยวะต่าง ๆ ภายในร่างกายมนุษย์
+            ผ่านโมเดล 3 มิติที่สามารถหมุน ดู และทดลองได้ด้วยตัวเอง
+        </p>
+
+        <a href="anatomy.html" class="start-btn">
+            เริ่มเรียนรู้ →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <div class="anatomy-symbol">🫀</div>
+        <div class="circle one">🧠</div>
+        <div class="circle two">🫁</div>
+        <div class="circle three">🦴</div>
+    </div>
+
+</section>
+
+<!-- เกี่ยวกับเว็บไซต์ -->
+<section class="section" id="about">
+
+    <h2>เกี่ยวกับเว็บไซต์</h2>
+
+    <p class="section-description">
+        พื้นที่แห่งการเรียนรู้เกี่ยวกับโครงสร้างและระบบต่าง ๆ ของร่างกายมนุษย์
+    </p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>เรียนรู้ระบบอวัยวะ</h3>
+            <p>
+                ทำความรู้จักกับอวัยวะสำคัญ
+                และหน้าที่ของแต่ละส่วนในร่างกาย
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔬</div>
+            <h3>ศึกษาแบบ 3 มิติ</h3>
+            <p>
+                ดูโมเดลร่างกายมนุษย์ในมุมมองต่าง ๆ
+                เพื่อให้เข้าใจโครงสร้างได้ง่ายขึ้น
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🖱️</div>
+            <h3>ทดลองด้วยตัวเอง</h3>
+            <p>
+                คลิกเลือกอวัยวะ หมุนโมเดล
+                และสำรวจส่วนต่าง ๆ ได้ด้วยตัวเอง
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- จุดเด่น -->
+<section class="section" id="features">
+    <h2>เริ่มต้นสำรวจร่างกายมนุษย์</h2>
+
+    <p class="section-description">
+        เรียนรู้ผ่านการมองเห็นและการทดลองจริงบนโมเดล 3 มิติ
+    </p>
+</section>
+
+<!-- ปุ่มไปหน้าที่ 2 -->
+<section class="learn">
+    <h2>พร้อมที่จะเริ่มเรียนรู้หรือยัง?</h2>
+    <p>มาสำรวจอวัยวะภายในร่างกายมนุษย์ไปพร้อมกัน</p>
+
+    <a href="anatomy.html">เข้าสู่ห้องเรียน 3 มิติ →</a>
+</section>
+
+<!-- ท้ายเว็บไซต์ -->
+<footer>
+    <p>HUMAN ANATOMY 3D</p>
+    <p>เว็บไซต์สื่อการเรียนรู้กายวิภาคศาสตร์</p>
+</footer>
+
+</body>
+</html>

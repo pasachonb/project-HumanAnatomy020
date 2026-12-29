@@ -1,0 +1,1409 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบเรียนรู้กายวิภาคศาสตร์ 3 มิติ</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Tahoma", sans-serif;
+    background: #edf5fa;
+    color: #253f52;
+}
+
+header {
+    height: 68px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-bottom: 1px solid #dce8ef;
+}
+
+.logo {
+    color: #0879b5;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #54b6df;
+}
+
+.header-label {
+    color: #71899a;
+    font-size: 13px;
+}
+
+main {
+    padding: 22px;
+    max-width: 1550px;
+    margin: auto;
+}
+
+.page-title {
+    margin-bottom: 18px;
+}
+
+.page-title h1 {
+    font-size: 25px;
+    color: #155c83;
+    margin-bottom: 7px;
+}
+
+.page-title p {
+    color: #758c9c;
+    font-size: 14px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 17px;
+    align-items: start;
+}
+
+.viewer-panel,
+.side-panel {
+    background: white;
+    border: 1px solid #dce9f1;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.viewer-title {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e6eef3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.viewer-title span {
+    color: #1687c9;
+    font-size: 12px;
+}
+
+#viewer {
+    height: 640px;
+    position: relative;
+    background: radial-gradient(circle, #ffffff, #e5f3fc);
+}
+
+#viewer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#selectionLabel {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 4;
+    display: none;
+    padding: 11px 16px;
+    border-radius: 10px;
+    color: #fff;
+    background: rgba(13, 91, 135, .94);
+    box-shadow: 0 4px 14px rgba(0,0,0,.16);
+    font-size: 14px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: #edf7ff;
+    z-index: 5;
+    text-align: center;
+    padding: 20px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #d2e9f8;
+    border-top-color: #1687c9;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.toolbar {
+    padding: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid #e7eff4;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #dceaf3;
+    background: #f3f9fd;
+    color: #315f7b;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+button:hover {
+    background: #dcefff;
+}
+
+button.active {
+    background: #1687c9;
+    color: white;
+    border-color: #1687c9;
+}
+
+.side-panel {
+    padding: 17px;
+}
+
+.side-panel h2 {
+    color: #155c83;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #8095a4;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 17px;
+}
+
+.search {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6e7f1;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-family: inherit;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #1687c9;
+}
+
+.section-title {
+    font-size: 14px;
+    color: #367b9f;
+    margin: 15px 0 10px;
+}
+
+.organ-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.organ-btn {
+    text-align: left;
+    padding: 10px 8px;
+    font-size: 12px;
+}
+
+.organ-btn.selected {
+    background: #d8f0ff;
+    border-color: #1687c9;
+    color: #075985;
+}
+
+.info {
+    background: #eff8fd;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+.info h3 {
+    color: #126b9c;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.info p {
+    color: #5d788a;
+    font-size: 13px;
+}
+
+.info strong {
+    color: #315f7b;
+}
+
+.status {
+    font-size: 12px;
+    color: #7191a5;
+    margin-top: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 23px;
+    color: #7893a5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width:900px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    #viewer {
+        height: 500px;
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        padding: 12px;
+        height: auto;
+        gap: 8px;
+        flex-direction: column;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    #viewer {
+        height: 420px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        HUMAN <span>ANATOMY 3D</span>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:20px;">
+        <a href="knowledge.html"
+           style="text-decoration:none; color:#0879b5; font-size:14px; font-weight:bold; background:#e3f5ff; padding:10px 16px; border-radius:8px;">
+            ความรู้เกี่ยวกับร่างกาย →
+        </a>
+
+        <div class="header-label">
+            สื่อการเรียนรู้กายวิภาคศาสตร์
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <div class="page-title">
+        <h1>ระบบเรียนรู้กายวิภาคศาสตร์มนุษย์</h1>
+        <p>ศึกษาส่วนประกอบของร่างกายผ่านแบบจำลองสามมิติ</p>
+    </div>
+
+    <div class="workspace">
+
+        <section class="viewer-panel">
+
+            <div class="viewer-title">
+                <strong>แบบจำลองร่างกายมนุษย์ 3 มิติ</strong>
+                <span>ระบบศึกษาแบบโต้ตอบ</span>
+            </div>
+
+            <div id="viewer">
+
+                <div id="selectionLabel"></div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <strong>กำลังโหลดแบบจำลองร่างกาย 3 มิติ</strong>
+                    <p>กำลังเตรียมโมเดลอวัยวะภายใน 3 มิติ กรุณารอสักครู่</p>
+                </div>
+
+            </div>
+
+            <div class="toolbar">
+                <button id="skinBtn">ผิวหนัง</button>
+                <button id="organLayer" class="active">อวัยวะภายใน</button>
+                <button id="boneLayer">กระดูก</button>
+                <button id="muscleLayer">กล้ามเนื้อ</button>
+                <button id="allLayer">แสดงทั้งหมด</button>
+                <button id="resetBtn">รีเซ็ตมุมมอง</button>
+            </div>
+
+        </section>
+
+        <aside class="side-panel">
+
+            <h2>ศึกษาส่วนต่าง ๆ</h2>
+
+            <p class="description">
+                เลือกอวัยวะที่ต้องการศึกษา หรือคลิกบนแบบจำลอง 3 มิติ
+                เพื่อดูชื่อและรายละเอียด
+            </p>
+
+            <input
+                type="text"
+                class="search"
+                id="search"
+                placeholder="ค้นหาอวัยวะ..."
+            >
+
+            <h3 class="section-title">ระบบอวัยวะภายใน</h3>
+
+            <div class="organ-list" id="organList">
+
+                <button class="organ-btn" data-key="brain"> สมอง</button>
+                <button class="organ-btn" data-key="heart"> หัวใจ</button>
+                <button class="organ-btn" data-key="lung_l"> ปอดซ้าย</button>
+                <button class="organ-btn" data-key="lung_r"> ปอดขวา</button>
+                <button class="organ-btn" data-key="liver">ตับ</button>
+                <button class="organ-btn" data-key="stomach">กระเพาะอาหาร</button>
+                <button class="organ-btn" data-key="small_intestine">ลำไส้เล็ก</button>
+                <button class="organ-btn" data-key="large_intestine">ลำไส้ใหญ่</button>
+                <button class="organ-btn" data-key="kidney_l">ไตซ้าย</button>
+                <button class="organ-btn" data-key="kidney_r">ไตขวา</button>
+
+            </div>
+
+            <div class="info" id="info">
+                <h3>รายละเอียดอวัยวะ</h3>
+                <p>กรุณาเลือกอวัยวะบนโมเดล หรือเลือกจากรายการด้านบน</p>
+            </div>
+
+            <div class="status" id="status">
+                กำลังเตรียมระบบ...
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    ระบบเรียนรู้กายวิภาคศาสตร์มนุษย์ 3 มิติ
+    <br>
+    โมเดล Open Anatomy 3D ดัดแปลงจาก BodyParts3D, HuBMAP และ MakeHuman
+    <br>
+    Model license: CC BY 4.0
+</footer>
+
+<script type="module">
+
+import * as THREE from 'three';
+
+import { OrbitControls } from
+'three/addons/controls/OrbitControls.js';
+
+import { GLTFLoader } from
+'three/addons/loaders/GLTFLoader.js';
+
+import { MeshoptDecoder } from
+'three/addons/libs/meshopt_decoder.module.js';
+
+
+// ==================================
+// 1. ข้อมูลอวัยวะภาษาไทย
+// ==================================
+
+const organInfo = {
+
+brain: {
+    name: 'สมอง',
+    english: 'Brain',
+    location: 'อยู่ภายในกะโหลกศีรษะ',
+    function: 'ควบคุมการทำงานของร่างกาย เช่น ความคิด ความจำ การเคลื่อนไหว และการรับความรู้สึก',
+    fact: 'สมองเป็นศูนย์กลางการควบคุมระบบประสาท'
+},
+
+heart: {
+    name: 'หัวใจ',
+    english: 'Heart',
+    location: 'อยู่ภายในช่องอก ระหว่างปอดทั้งสองข้าง',
+    function: 'สูบฉีดเลือดไปยังปอดและส่งเลือดไปเลี้ยงส่วนต่าง ๆ ของร่างกาย',
+    fact: 'หัวใจมีทั้งหมด 4 ห้อง'
+},
+
+lung_l: {
+    name: 'ปอดซ้าย',
+    english: 'Left Lung',
+    location: 'อยู่ภายในทรวงอกด้านซ้าย',
+    function: 'แลกเปลี่ยนก๊าซออกซิเจนและคาร์บอนไดออกไซด์',
+    fact: 'ปอดซ้ายมี 2 กลีบ'
+},
+
+lung_r: {
+    name: 'ปอดขวา',
+    english: 'Right Lung',
+    location: 'อยู่ภายในทรวงอกด้านขวา',
+    function: 'แลกเปลี่ยนก๊าซระหว่างอากาศและเลือด',
+    fact: 'ปอดขวามี 3 กลีบ'
+},
+
+liver: {
+    name: 'ตับ',
+    english: 'Liver',
+    location: 'ช่องท้องด้านขวาบน ใต้กระบังลม',
+    function: 'ช่วยกำจัดสารพิษ สร้างน้ำดี และเก็บสะสมพลังงาน',
+    fact: 'ตับเป็นอวัยวะภายในที่มีขนาดใหญ่ที่สุด'
+},
+
+stomach: {
+    name: 'กระเพาะอาหาร',
+    english: 'Stomach',
+    location: 'ช่องท้องส่วนบนค่อนไปทางซ้าย',
+    function: 'คลุกเคล้าอาหารกับกรดและเอนไซม์เพื่อช่วยย่อยอาหาร',
+    fact: 'กระเพาะอาหารสามารถขยายตัวเพื่อรองรับอาหารได้'
+},
+
+small_intestine: {
+    name: 'ลำไส้เล็ก',
+    english: 'Small Intestine',
+    location: 'อยู่ภายในช่องท้อง',
+    function: 'ย่อยอาหารและดูดซึมสารอาหารเข้าสู่กระแสเลือด',
+    fact: 'ลำไส้เล็กมีความยาวหลายเมตร'
+},
+
+large_intestine: {
+    name: 'ลำไส้ใหญ่',
+    english: 'Large Intestine',
+    location: 'อยู่ภายในช่องท้อง ล้อมรอบลำไส้เล็ก',
+    function: 'ดูดซึมน้ำและรวมกากอาหารเพื่อเตรียมขับถ่าย',
+    fact: 'ลำไส้ใหญ่มีส่วนสำคัญในการสร้างอุจจาระ'
+},
+
+kidney_l: {
+    name: 'ไตซ้าย',
+    english: 'Left Kidney',
+    location: 'ด้านหลังของช่องท้องบริเวณเอวด้านซ้าย',
+    function: 'กรองของเสียและน้ำส่วนเกินออกจากเลือด',
+    fact: 'ไตช่วยควบคุมสมดุลน้ำและเกลือแร่'
+},
+
+kidney_r: {
+    name: 'ไตขวา',
+    english: 'Right Kidney',
+    location: 'ด้านหลังของช่องท้องบริเวณเอวด้านขวา',
+    function: 'กรองเลือดและสร้างปัสสาวะ',
+    fact: 'โดยทั่วไปมนุษย์มีไต 2 ข้าง'
+}
+
+};
+
+
+// ==================================
+// 2. สร้างฉาก 3 มิติ
+// ==================================
+
+const container = document.getElementById('viewer');
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color('#eaf5fc');
+
+const camera = new THREE.PerspectiveCamera(
+    35,
+    container.clientWidth / container.clientHeight,
+    0.01,
+    100
+);
+
+camera.position.set(0, 1, 3);
+
+const renderer = new THREE.WebGLRenderer({
+    antialias: true
+});
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+renderer.setSize(
+    container.clientWidth,
+    container.clientHeight
+);
+
+container.appendChild(renderer.domElement);
+
+
+// แสง
+scene.add(
+    new THREE.HemisphereLight(
+        0xffffff,
+        0x9bbbd0,
+        2
+    )
+);
+
+const light = new THREE.DirectionalLight(
+    0xffffff,
+    2.5
+);
+
+light.position.set(4, 8, 6);
+
+scene.add(light);
+
+
+// ควบคุมกล้อง
+const controls = new OrbitControls(
+    camera,
+    renderer.domElement
+);
+
+controls.enableDamping = true;
+controls.target.set(0, 1, 0);
+controls.minDistance = 0.5;
+controls.maxDistance = 8;
+
+
+// ==================================
+// 3. ระบบสีของโมเดลทุกชั้น
+// ==================================
+
+// โทนสีธรรมชาติของแต่ละชั้น
+const layerColors = {
+    skin: '#e9b99b',
+    skeleton: '#e8dfc8',
+    muscles: '#a94349',
+    vessels: '#b52f42',
+    nerves: '#e5bd45'
+};
+
+// สีของอวัยวะภายใน
+const organColors = {
+    brain: '#d889b2',
+    heart: '#c93445',
+    lung_l: '#df929b',
+    lung_r: '#df929b',
+    liver: '#824a37',
+    stomach: '#d98f91',
+    small_intestine: '#d9ad65',
+    large_intestine: '#ad7658',
+    kidney_l: '#a94343',
+    kidney_r: '#a94343'
+};
+
+const extraOrganPalette = [
+    '#d96c78', '#e7a15d', '#d6b45c', '#8dbb9b',
+    '#79aeca', '#a18bc4', '#cf8eb8', '#b47d63',
+    '#86aaa0', '#d18b69', '#9c9dcc', '#d5a0a0'
+];
+
+const originalMaterials = new WeakMap();
+const meshOrganKeys = new WeakMap();
+
+function normalizeName(value) {
+    return String(value || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+}
+
+const organAliases = {
+    brain: ['brain', 'cerebrum', 'cerebellum', 'encephalon'],
+    heart: ['heart', 'cardiac'],
+    lung_l: ['leftlung', 'lungleft', 'pulmosinister', 'lung_l'],
+    lung_r: ['rightlung', 'lungright', 'pulmodexter', 'lung_r'],
+    liver: ['liver', 'hepatic'],
+    stomach: ['stomach', 'gastric', 'ventriculus'],
+
+    small_intestine: [
+        'smallintestine',
+        'smallbowel',
+        'jejunum',
+        'ileum',
+        'duodenum'
+    ],
+
+    large_intestine: [
+        'largeintestine',
+        'largebowel',
+        'colon',
+        'intestinumcrassum',
+        'ascendingcolon',
+        'transversecolon',
+        'descendingcolon',
+        'sigmoidcolon',
+        'cecum',
+        'caecum',
+        'rectum',
+        'appendix'
+    ],
+
+    kidney_l: ['leftkidney', 'kidneyleft', 'rensinister'],
+    kidney_r: ['rightkidney', 'kidneyright', 'rendexter']
+};
+
+function findOrganKey(object, stopAt) {
+    let current = object;
+
+    while (current && current !== stopAt) {
+        const name = normalizeName(current.name);
+
+        if (name) {
+            for (const [key, aliases] of Object.entries(organAliases)) {
+                if (aliases.some(alias => name.includes(normalizeName(alias)))) {
+                    return key;
+                }
+            }
+
+            for (const key of Object.keys(organColors)) {
+                if (name === normalizeName(key)) {
+                    return key;
+                }
+            }
+        }
+
+        current = current.parent;
+    }
+
+    return null;
+}
+
+
+// ค้นหาอวัยวะจากชื่อ node ในโมเดล
+function findOrganObject(root, key) {
+    let exact = null;
+    let partial = null;
+
+    root.traverse(obj => {
+        if (!obj.name) return;
+
+        const name = normalizeName(obj.name);
+
+        if (name === normalizeName(key)) {
+            exact = exact || obj;
+        }
+
+        if (!partial && findOrganKey(obj, root) === key) {
+            partial = obj;
+        }
+    });
+
+    return exact || partial;
+}
+
+function resolveOrganObject(key) {
+    if (!human) return null;
+
+    const group = human.getObjectByName('organs') || human;
+
+    return findOrganObject(group, key);
+}
+
+
+// เก็บวัสดุต้นฉบับไว้
+function saveOriginalMaterial(obj) {
+    if (originalMaterials.has(obj)) return;
+
+    const materials = Array.isArray(obj.material)
+        ? obj.material
+        : [obj.material];
+
+    const saved = materials.map(material => material.clone());
+
+    originalMaterials.set(
+        obj,
+        Array.isArray(obj.material) ? saved : saved[0]
+    );
+}
+
+
+// ลงสีให้ชั้นผิวหนัง กระดูก กล้ามเนื้อ และส่วนอื่น
+function colorizeLayer(groupName, baseColor) {
+    if (!human) return;
+
+    const group = human.getObjectByName(groupName);
+
+    if (!group) {
+        console.warn('ไม่พบกลุ่ม:', groupName);
+        return;
+    }
+
+    group.traverse(obj => {
+        if (!obj.isMesh || !obj.material) return;
+
+        saveOriginalMaterial(obj);
+
+        const materials = Array.isArray(obj.material)
+            ? obj.material
+            : [obj.material];
+
+        const colored = materials.map(material => {
+            const copy = material.clone();
+
+            // คง texture เดิมของโมเดลไว้
+            if (copy.color) {
+                copy.color.set(baseColor);
+            }
+
+            if (copy.emissive) {
+                copy.emissive.set('#000000');
+                copy.emissiveIntensity = 0;
+            }
+
+            if ('roughness' in copy) {
+                copy.roughness = groupName === 'skin' ? 0.78 : 0.86;
+            }
+
+            if ('metalness' in copy) {
+                copy.metalness = 0;
+            }
+
+            return copy;
+        });
+
+        obj.material = Array.isArray(obj.material)
+            ? colored
+            : colored[0];
+    });
+}
+
+
+// ลงสีอวัยวะภายในแยกตามชนิด
+function colorizeOrgans(root) {
+    const organGroup = root.getObjectByName('organs');
+
+    if (!organGroup) {
+        console.warn('ไม่พบกลุ่ม organs ในโมเดล');
+        return;
+    }
+
+    let meshIndex = 0;
+
+    organGroup.traverse(obj => {
+        if (!obj.isMesh || !obj.material) return;
+
+        const key =
+            findOrganKey(obj, organGroup) ||
+            findOrganKey(obj.parent, organGroup);
+
+        const color = key
+            ? organColors[key]
+            : extraOrganPalette[meshIndex % extraOrganPalette.length];
+
+        meshIndex++;
+
+        meshOrganKeys.set(
+            obj,
+            key || obj.name || 'โครงสร้างอวัยวะ'
+        );
+
+        saveOriginalMaterial(obj);
+
+        const materials = Array.isArray(obj.material)
+            ? obj.material
+            : [obj.material];
+
+        const colored = materials.map(material => {
+            const copy = material.clone();
+
+            if (copy.color) {
+                copy.color.set(color);
+            }
+
+            if (copy.emissive) {
+                copy.emissive.set('#000000');
+                copy.emissiveIntensity = 0;
+            }
+
+            if ('roughness' in copy) copy.roughness = 0.82;
+            if ('metalness' in copy) copy.metalness = 0;
+
+            return copy;
+        });
+
+        obj.material = Array.isArray(obj.material)
+            ? colored
+            : colored[0];
+    });
+
+    console.log('ลงสีอวัยวะภายในแล้ว', meshIndex, 'ชิ้น');
+}
+
+
+// ลงสีครบทุกชั้น
+function colorizeAllLayers() {
+    colorizeLayer('skin', layerColors.skin);
+    colorizeLayer('skeleton', layerColors.skeleton);
+    colorizeLayer('muscles', layerColors.muscles);
+    colorizeLayer('vessels', layerColors.vessels);
+    colorizeLayer('nerves', layerColors.nerves);
+
+    colorizeOrgans(human);
+}
+
+
+// ==================================
+// 4. โหลดโมเดลร่างกายจริง
+// ==================================
+
+let human = null;
+
+const loader = new GLTFLoader();
+
+loader.setMeshoptDecoder(MeshoptDecoder);
+
+const modelURL =
+'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb';
+
+loader.load(
+
+    modelURL,
+
+    function(gltf) {
+
+        human = gltf.scene;
+
+        scene.add(human);
+
+        const bounds = new THREE.Box3().setFromObject(human);
+
+        const center = bounds.getCenter(new THREE.Vector3());
+
+        const size = bounds.getSize(new THREE.Vector3());
+
+        human.position.sub(center);
+        human.position.y += size.y / 2;
+
+        camera.position.set(
+            0,
+            size.y * 0.55,
+            size.y * 2.65
+        );
+
+        controls.target.set(0, size.y * 0.5, 0);
+
+        controls.update();
+
+        // เริ่มต้นด้วยการซ่อนผิวหนัง
+        setLayer('skin', false);
+        setLayer('organs', true);
+        setLayer('skeleton', false);
+        setLayer('muscles', false);
+        setLayer('vessels', false);
+        setLayer('nerves', false);
+
+        // ลงสีทุกชั้นของโมเดล
+        colorizeAllLayers();
+
+        document.getElementById('loading').style.display = 'none';
+
+        document.getElementById('status').textContent =
+            'โหลดแบบจำลอง 3 มิติสำเร็จ';
+
+    },
+
+    function(progress) {
+
+        if (progress.total > 0) {
+
+            const percent = Math.round(
+                progress.loaded / progress.total * 100
+            );
+
+            document.getElementById('loading').querySelector('strong').textContent =
+                'กำลังโหลดโมเดล ' + percent + '%';
+
+        }
+
+    },
+
+    function(error) {
+
+        console.error(error);
+
+        document.getElementById('loading').innerHTML =
+            '<strong>ไม่สามารถโหลดโมเดลได้</strong>' +
+            '<p>ตรวจสอบอินเทอร์เน็ต หรือรีเฟรชหน้าเว็บ</p>';
+
+        document.getElementById('status').textContent =
+            'เกิดข้อผิดพลาดในการโหลดโมเดล';
+
+    }
+
+);
+
+
+// ==================================
+// 5. ระบบแสดงและซ่อนอวัยวะ
+// ==================================
+
+function setLayer(name, visible) {
+
+    if (!human) return;
+
+    const group = human.getObjectByName(name);
+
+    if (group) {
+        group.visible = visible;
+    }
+
+}
+
+
+// ==================================
+// 6. ระบบเลือกอวัยวะและไฮไลต์บนโมเดล
+// ==================================
+
+let selectedObject = null;
+let selectedMeshes = [];
+
+const selectionLabel =
+    document.getElementById('selectionLabel');
+
+function restoreSelection() {
+
+    selectedMeshes.forEach(mesh => {
+
+        const original = originalMaterials.get(mesh);
+
+        if (original) {
+            mesh.material = Array.isArray(original)
+                ? original.map(material => material.clone())
+                : original.clone();
+        }
+
+    });
+
+    selectedMeshes = [];
+    selectedObject = null;
+}
+
+
+function getThaiOrganName(key, object) {
+
+    if (organInfo[key]) return organInfo[key].name;
+
+    if (object && object.name) return object.name;
+
+    return key || 'อวัยวะที่เลือก';
+}
+
+
+function selectOrgan(key, clickedObject = null) {
+
+    if (!human) return;
+
+    const object = clickedObject || resolveOrganObject(key);
+
+    if (!object) {
+
+        document.getElementById('info').innerHTML = `
+            <h3>ไม่พบ${organInfo[key]?.name || 'อวัยวะ'}ในโมเดล</h3>
+            <p>
+                ไฟล์โมเดลที่โหลดมาอาจไม่มีชิ้นส่วนนี้
+                หรือใช้ชื่ออื่นที่ยังไม่อยู่ในรายการค้นหา
+            </p>
+        `;
+
+        return;
+    }
+
+    restoreSelection();
+
+    selectedObject = object;
+
+    // ไฮไลต์ mesh ที่เลือก
+    object.traverse(child => {
+
+        if (!child.isMesh || !child.material) return;
+
+        const materials = Array.isArray(child.material)
+            ? child.material
+            : [child.material];
+
+        const highlighted = materials.map(material => {
+
+            const copy = material.clone();
+
+            if (copy.emissive) {
+                copy.emissive.set('#00aaff');
+                copy.emissiveIntensity = 0.9;
+            }
+
+            return copy;
+        });
+
+        child.material = Array.isArray(child.material)
+            ? highlighted
+            : highlighted[0];
+
+        selectedMeshes.push(child);
+
+    });
+
+    key = findOrganKey(object, human) || key;
+
+    const info = organInfo[key];
+
+    const displayName = getThaiOrganName(key, object);
+
+    selectionLabel.textContent =
+        'กำลังเลือก: ' + displayName;
+
+    selectionLabel.style.display = 'block';
+
+    if (info) {
+
+        document.getElementById('info').innerHTML = `
+            <h3>${info.name}</h3>
+            <p><strong>ชื่อภาษาอังกฤษ:</strong> ${info.english}</p>
+            <p><strong>ตำแหน่ง:</strong> ${info.location}</p>
+            <p><strong>หน้าที่:</strong> ${info.function}</p>
+            <p><strong>เกร็ดความรู้:</strong> ${info.fact}</p>
+        `;
+
+    } else {
+
+        document.getElementById('info').innerHTML = `
+            <h3>${displayName}</h3>
+            <p><strong>ชื่อชิ้นส่วนในโมเดล:</strong> ${object.name || key}</p>
+            <p>เลือกชิ้นส่วนนี้จากแบบจำลองสามมิติแล้ว</p>
+        `;
+
+    }
+
+    document.querySelectorAll('.organ-btn').forEach(button => {
+
+        button.classList.toggle(
+            'selected',
+            button.dataset.key === key
+        );
+
+    });
+
+}
+
+
+// คลิกปุ่มรายการ
+document.querySelectorAll('.organ-btn').forEach(button => {
+
+    button.addEventListener('click', function() {
+
+        selectOrgan(this.dataset.key);
+
+    });
+
+});
+
+
+// ==================================
+// 7. ระบบค้นหาอวัยวะ
+// ==================================
+
+document.getElementById('search').addEventListener(
+    'input',
+    function() {
+
+        const value = this.value.toLowerCase();
+
+        document.querySelectorAll('.organ-btn').forEach(button => {
+
+            button.style.display =
+                button.textContent.toLowerCase().includes(value)
+                || (
+                    organInfo[button.dataset.key]?.english.toLowerCase().includes(value)
+                )
+                ? ''
+                : 'none';
+
+        });
+
+    }
+);
+
+
+// ==================================
+// 8. ปุ่มเลือกชั้นร่างกาย
+// ==================================
+
+function activateButton(id) {
+
+    document.querySelectorAll('.toolbar button').forEach(button => {
+
+        button.classList.remove('active');
+
+    });
+
+    document.getElementById(id).classList.add('active');
+
+}
+
+
+document.getElementById('skinBtn').onclick = function() {
+
+    setLayer('skin', true);
+    setLayer('organs', false);
+    setLayer('skeleton', false);
+    setLayer('muscles', false);
+
+    activateButton('skinBtn');
+
+};
+
+
+document.getElementById('organLayer').onclick = function() {
+
+    setLayer('skin', false);
+    setLayer('organs', true);
+    setLayer('skeleton', false);
+    setLayer('muscles', false);
+
+    activateButton('organLayer');
+
+};
+
+
+document.getElementById('boneLayer').onclick = function() {
+
+    setLayer('skin', false);
+    setLayer('organs', false);
+    setLayer('skeleton', true);
+    setLayer('muscles', false);
+
+    activateButton('boneLayer');
+
+};
+
+
+document.getElementById('muscleLayer').onclick = function() {
+
+    setLayer('skin', false);
+    setLayer('organs', false);
+    setLayer('skeleton', false);
+    setLayer('muscles', true);
+
+    activateButton('muscleLayer');
+
+};
+
+
+document.getElementById('allLayer').onclick = function() {
+
+    setLayer('skin', false);
+    setLayer('organs', true);
+    setLayer('skeleton', true);
+    setLayer('muscles', true);
+    setLayer('vessels', true);
+    setLayer('nerves', true);
+
+    activateButton('allLayer');
+
+};
+
+
+// ==================================
+// 9. คลิกเลือกอวัยวะบนโมเดล (แก้ไข)
+// ==================================
+
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+// ชื่อที่ใช้ระบุลำไส้ใหญ่ในโมเดล
+const largeIntestineAliases = [
+    'largeintestine',
+    'largebowel',
+    'intestinumcrassum',
+    'colon',
+    'ascendingcolon',
+    'transversecolon',
+    'descendingcolon',
+    'sigmoidcolon',
+    'cecum',
+    'caecum',
+    'rectum',
+    'appendix',
+    'intestinelarge',
+    'largegut'
+];
+
+function getClickedOrganKey(object) {
+
+    let current = object;
+
+    while (current && current !== human) {
+
+        const name = normalizeName(current.name);
+
+        // ตรวจชื่อลำไส้ใหญ่ก่อน
+        if (
+            name &&
+            largeIntestineAliases.some(alias =>
+                name.includes(alias)
+            )
+        ) {
+            return {
+                key: 'large_intestine',
+                target: current
+            };
+        }
+
+        // ตรวจชื่ออวัยวะอื่น
+        const found = findOrganKey(current, current.parent);
+
+        if (found) {
+            return {
+                key: found,
+                target: current
+            };
+        }
+
+        // ตรวจ key ที่บันทึกไว้
+        const savedKey = current.isMesh
+            ? meshOrganKeys.get(current)
+            : null;
+
+        if (savedKey && organInfo[savedKey]) {
+            return {
+                key: savedKey,
+                target: current
+            };
+        }
+
+        current = current.parent;
+    }
+
+    return null;
+}
+
+renderer.domElement.addEventListener('click', function(event) {
+
+    if (!human) return;
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    mouse.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+    mouse.y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+
+    const hits = raycaster.intersectObject(human, true);
+
+    if (!hits.length) return;
+
+    // ตรวจสอบชิ้นส่วนที่คลิกโดนจริง
+    let selected = null;
+
+    for (const hit of hits) {
+
+        const result = getClickedOrganKey(hit.object);
+
+        if (result) {
+            selected = result;
+            break;
+        }
+
+    }
+
+    if (!selected) return;
+
+    selectOrgan(selected.key, selected.target);
+
+});
+
+
+// ==================================
+// 10. รีเซ็ตกล้อง
+// ==================================
+
+document.getElementById('resetBtn').onclick = function() {
+
+    if (!human) return;
+
+    const bounds = new THREE.Box3().setFromObject(human);
+
+    const size = bounds.getSize(new THREE.Vector3());
+
+    camera.position.set(
+        0,
+        size.y * 0.55,
+        size.y * 2.65
+    );
+
+    controls.target.set(0, size.y * 0.5, 0);
+
+    controls.update();
+
+};
+
+
+// ==================================
+// 11. ปรับขนาดหน้าจอ
+// ==================================
+
+function resize() {
+
+    const width = container.clientWidth;
+
+    const height = container.clientHeight;
+
+    camera.aspect = width / height;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+
+}
+
+new ResizeObserver(resize).observe(container);
+
+
+// ==================================
+// 12. แสดงผล 3 มิติ
+// ==================================
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    controls.update();
+
+    renderer.render(scene, camera);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>

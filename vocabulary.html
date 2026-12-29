@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โรคและความผิดปกติของอวัยวะ | HUMAN ANATOMY 3D</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f3f9ff;
+    color: #29445d;
+    line-height: 1.7;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg,#1976b9,#63b5e9);
+    color: white;
+    padding: 20px 6%;
+    box-shadow: 0 4px 15px rgba(40,120,180,.15);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #d9f1ff;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(180deg,#e2f3ff,#f3f9ff);
+}
+
+.hero-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    color: #176ca8;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #718ba2;
+    max-width: 750px;
+    margin: auto;
+    font-size: 15px;
+}
+
+/* CONTENT */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px 60px;
+}
+
+.intro-box {
+    background: white;
+    padding: 27px;
+    border-radius: 18px;
+    border-left: 5px solid #3c9bd3;
+    box-shadow: 0 5px 18px rgba(50,120,180,.07);
+    margin-bottom: 35px;
+}
+
+.intro-box h2 {
+    color: #236c9e;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.intro-box p {
+    color: #627d92;
+    font-size: 14px;
+}
+
+/* SECTION TITLE */
+.section-title {
+    color: #236c9e;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #8299aa;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* CATEGORY */
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.category-btn {
+    border: none;
+    padding: 10px 19px;
+    border-radius: 25px;
+    background: white;
+    color: #397ca9;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 3px 10px rgba(50,120,180,.08);
+    transition: .3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #2389cc;
+    color: white;
+}
+
+/* SEARCH */
+.search-box {
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d7e9f7;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+.search-box input:focus {
+    border-color: #48a5df;
+    box-shadow: 0 0 0 3px #e3f3ff;
+}
+
+/* DISEASE GRID */
+.disease-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(290px,1fr));
+    gap: 22px;
+}
+
+.disease-card {
+    background: white;
+    border: 1px solid #e3eff8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(50,120,180,.06);
+    transition: .3s;
+}
+
+.disease-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(50,120,180,.13);
+}
+
+.card-top {
+    background: linear-gradient(135deg,#e4f4ff,#f2f9ff);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.card-top h3 {
+    color: #246e9e;
+    font-size: 19px;
+}
+
+.card-top span {
+    color: #7795aa;
+    font-size: 12px;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h4 {
+    color: #3289bd;
+    font-size: 14px;
+    margin: 13px 0 5px;
+}
+
+.card-content p {
+    color: #647c8e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.card-content ul {
+    padding-left: 20px;
+    color: #647c8e;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #edf7ff;
+    color: #328ac0;
+    font-size: 12px;
+}
+
+/* KNOWLEDGE BOX */
+.knowledge-section {
+    margin-top: 55px;
+}
+
+.knowledge-box {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 18px rgba(50,120,180,.07);
+}
+
+.knowledge-box h2 {
+    color: #236c9e;
+    margin-bottom: 15px;
+}
+
+.prevention-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 15px;
+}
+
+.prevention-item {
+    background: #f1f8ff;
+    padding: 18px;
+    border-radius: 13px;
+}
+
+.prevention-item .emoji {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.prevention-item h3 {
+    color: #287ba9;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.prevention-item p {
+    color: #71889a;
+    font-size: 13px;
+}
+
+/* WARNING */
+.warning {
+    margin-top: 30px;
+    background: #fff8ec;
+    border-left: 5px solid #e7ad55;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.warning h3 {
+    color: #a66d20;
+    margin-bottom: 7px;
+}
+
+.warning p {
+    color: #846e51;
+    font-size: 13px;
+}
+
+/* BACK */
+.back-section {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.back-box {
+    background: linear-gradient(135deg,#e1f3ff,#f5faff);
+    border: 1px solid #d5eaff;
+    border-radius: 23px;
+    padding: 35px 20px;
+}
+
+.back-box h2 {
+    color: #205d8e;
+    margin-bottom: 10px;
+}
+
+.back-box p {
+    color: #718ba2;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.back-button {
+    display: inline-block;
+    background: linear-gradient(135deg,#2389d0,#55b5ed);
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+}
+
+.no-result {
+    display: none;
+    background: white;
+    text-align: center;
+    padding: 35px;
+    border-radius: 15px;
+    color: #8299aa;
+}
+
+footer {
+    background: #176ca8;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    .header-content {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">🧬 HUMAN ANATOMY 3D</div>
+
+        <nav>
+            <a href="index.html">หน้าหลัก</a>
+            <a href="anatomy.html">แบบจำลองร่างกายมนุษย์ 3 มิติ</a>
+            <a href="knowledge.html">ความรู้เกี่ยวกับร่างกาย</a>
+            <a href="compare.html">เปรียบเทียบอวัยวะ</a>
+            <a href="vocabulary.html">โรคในร่างกาย</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-icon">🩺</div>
+    <h1>โรคและความผิดปกติของอวัยวะ</h1>
+    <p>
+        ศึกษาโรคที่เกี่ยวข้องกับอวัยวะต่าง ๆ ในร่างกายมนุษย์
+        เรียนรู้สาเหตุ อาการ ความเปลี่ยนแปลงของอวัยวะ
+        และแนวทางดูแลสุขภาพเบื้องต้น
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="intro-box">
+        <h2>ความรู้เบื้องต้นเกี่ยวกับโรคและความผิดปกติ</h2>
+        <p>
+            ร่างกายมนุษย์ประกอบด้วยอวัยวะหลายชนิดที่ทำงานร่วมกันอย่างเป็นระบบ
+            หากอวัยวะใดเกิดความผิดปกติ อาจส่งผลกระทบต่อการทำงานของระบบอื่น ๆ
+            ได้ด้วย โรคบางชนิดเกิดจากการติดเชื้อ พันธุกรรม พฤติกรรมการใช้ชีวิต
+            หรือปัจจัยแวดล้อม การเรียนรู้เกี่ยวกับโรคและอวัยวะจึงช่วยให้เข้าใจ
+            การทำงานของร่างกายและตระหนักถึงการดูแลสุขภาพ
+        </p>
+    </section>
+
+    <h2 class="section-title">โรคที่เกี่ยวข้องกับอวัยวะต่าง ๆ</h2>
+    <p class="section-description">
+        เลือกหมวดหมู่หรือค้นหาชื่อโรคเพื่อศึกษาข้อมูลเพิ่มเติม
+    </p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="🔍 ค้นหาโรค เช่น เบาหวาน หอบหืด ความดันโลหิตสูง..."
+        oninput="searchDiseases()">
+    </div>
+
+    <div class="categories">
+        <button class="category-btn active"
+        onclick="filterCategory('all',this)">ทั้งหมด</button>
+
+        <button class="category-btn"
+        onclick="filterCategory('heart',this)">หัวใจและหลอดเลือด</button>
+
+        <button class="category-btn"
+        onclick="filterCategory('lung',this)">ระบบทางเดินหายใจ</button>
+
+        <button class="category-btn"
+        onclick="filterCategory('digestive',this)">ระบบย่อยอาหาร</button>
+
+        <button class="category-btn"
+        onclick="filterCategory('brain',this)">สมองและระบบประสาท</button>
+
+        <button class="category-btn"
+        onclick="filterCategory('kidney',this)">ไตและทางเดินปัสสาวะ</button>
+
+        <button class="category-btn"
+        onclick="filterCategory('other',this)">โรคอื่น ๆ</button>
+    </div>
+
+    <div class="disease-grid" id="diseaseGrid">
+
+        <!-- HEART -->
+        <article class="disease-card" data-category="heart">
+            <div class="card-top">
+                <div class="card-icon">❤️</div>
+                <div>
+                    <h3>โรคหลอดเลือดหัวใจ</h3>
+                    <span>Coronary Artery Disease</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เกิดจากการสะสมของไขมันและคราบพลัคในผนังหลอดเลือดหัวใจ ทำให้หลอดเลือดตีบและเลือดไปเลี้ยงกล้ามเนื้อหัวใจลดลง</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>เจ็บหรือแน่นหน้าอก</li>
+                    <li>เหนื่อยง่ายขณะออกแรง</li>
+                    <li>อาจมีอาการเจ็บร้าวไปแขนหรือกราม</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>รับประทานอาหารที่เหมาะสม ออกกำลังกายสม่ำเสมอ งดสูบบุหรี่ และตรวจสุขภาพตามความเหมาะสม</p>
+
+                <span class="tag">หัวใจและหลอดเลือด</span>
+            </div>
+        </article>
+
+        <article class="disease-card" data-category="heart">
+            <div class="card-top">
+                <div class="card-icon">🩸</div>
+                <div>
+                    <h3>โรคความดันโลหิตสูง</h3>
+                    <span>Hypertension</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เกิดจากแรงดันเลือดในหลอดเลือดสูงกว่าระดับที่เหมาะสมเป็นเวลานาน โดยมีปัจจัยเกี่ยวข้องหลายอย่าง เช่น พันธุกรรม อายุ และพฤติกรรมการใช้ชีวิต</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>ส่วนใหญ่มักไม่มีอาการชัดเจน</li>
+                    <li>บางรายอาจปวดศีรษะ</li>
+                    <li>อาจมีภาวะแทรกซ้อนต่อหัวใจ ไต และสมอง</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>ลดอาหารเค็ม ควบคุมน้ำหนัก ออกกำลังกาย และตรวจวัดความดันโลหิตเป็นประจำ</p>
+
+                <span class="tag">หัวใจและหลอดเลือด</span>
+            </div>
+        </article>
+
+        <!-- LUNG -->
+        <article class="disease-card" data-category="lung">
+            <div class="card-top">
+                <div class="card-icon">🫁</div>
+                <div>
+                    <h3>โรคหอบหืด</h3>
+                    <span>Asthma</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เป็นภาวะที่ทางเดินหายใจเกิดการอักเสบและไวต่อสิ่งกระตุ้น ทำให้หลอดลมหดตัวและตีบแคบลง</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>หายใจมีเสียงหวีด</li>
+                    <li>ไอ โดยเฉพาะเวลากลางคืน</li>
+                    <li>แน่นหน้าอกและหายใจลำบาก</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>หลีกเลี่ยงฝุ่น ควันบุหรี่ และสิ่งกระตุ้นที่ทำให้เกิดอาการ พร้อมปฏิบัติตามแผนการรักษา</p>
+
+                <span class="tag">ระบบทางเดินหายใจ</span>
+            </div>
+        </article>
+
+        <article class="disease-card" data-category="lung">
+            <div class="card-top">
+                <div class="card-icon">🌬️</div>
+                <div>
+                    <h3>โรคปอดอุดกั้นเรื้อรัง</h3>
+                    <span>COPD</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>มักเกิดจากการสัมผัสสารระคายเคืองในระยะยาว โดยเฉพาะควันบุหรี่ ทำให้ทางเดินหายใจและเนื้อปอดเสียหาย</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>ไอเรื้อรัง</li>
+                    <li>มีเสมหะเป็นประจำ</li>
+                    <li>หายใจเหนื่อย โดยเฉพาะเวลาออกแรง</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>ไม่สูบบุหรี่ หลีกเลี่ยงควันและฝุ่น และลดการสัมผัสมลพิษทางอากาศ</p>
+
+                <span class="tag">ระบบทางเดินหายใจ</span>
+            </div>
+        </article>
+
+        <!-- DIGESTIVE -->
+        <article class="disease-card" data-category="digestive">
+            <div class="card-top">
+                <div class="card-icon">🥣</div>
+                <div>
+                    <h3>โรคกรดไหลย้อน</h3>
+                    <span>GERD</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เกิดจากกรดหรือสิ่งที่อยู่ในกระเพาะอาหารไหลย้อนขึ้นไปในหลอดอาหาร เนื่องจากการทำงานของหูรูดหลอดอาหารส่วนล่างผิดปกติ</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>แสบร้อนบริเวณหน้าอก</li>
+                    <li>เรอเปรี้ยวหรือมีรสเปรี้ยวในปาก</li>
+                    <li>บางรายมีอาการไอหรือเสียงแหบ</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>รับประทานอาหารในปริมาณพอเหมาะ ไม่เอนตัวหรือนอนทันทีหลังรับประทานอาหาร และหลีกเลี่ยงอาหารที่กระตุ้นอาการ</p>
+
+                <span class="tag">ระบบย่อยอาหาร</span>
+            </div>
+        </article>
+
+        <article class="disease-card" data-category="digestive">
+            <div class="card-top">
+                <div class="card-icon">🟤</div>
+                <div>
+                    <h3>โรคตับอักเสบ</h3>
+                    <span>Hepatitis</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เกิดจากการอักเสบของเซลล์ตับ อาจมีสาเหตุจากไวรัส การดื่มแอลกอฮอล์ ยาบางชนิด หรือโรคภูมิคุ้มกันผิดปกติ</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>อ่อนเพลียและเบื่ออาหาร</li>
+                    <li>คลื่นไส้หรือปวดท้อง</li>
+                    <li>ตัวเหลืองและตาเหลืองในบางราย</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>รับวัคซีนป้องกันไวรัสตับอักเสบบางชนิด หลีกเลี่ยงการใช้ของมีคมร่วมกัน และไม่ดื่มแอลกอฮอล์</p>
+
+                <span class="tag">ระบบย่อยอาหาร</span>
+            </div>
+        </article>
+
+        <!-- BRAIN -->
+        <article class="disease-card" data-category="brain">
+            <div class="card-top">
+                <div class="card-icon">🧠</div>
+                <div>
+                    <h3>โรคหลอดเลือดสมอง</h3>
+                    <span>Stroke</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เกิดจากหลอดเลือดสมองตีบหรืออุดตัน ทำให้สมองขาดเลือด หรือเกิดจากหลอดเลือดสมองแตกจนมีเลือดออกในสมอง</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>หน้าเบี้ยวหรือมุมปากตก</li>
+                    <li>แขนหรือขาอ่อนแรงข้างใดข้างหนึ่ง</li>
+                    <li>พูดไม่ชัดหรือพูดไม่เข้าใจ</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>ควบคุมความดันโลหิต น้ำตาลและไขมันในเลือด งดสูบบุหรี่ และตรวจสุขภาพเป็นประจำ</p>
+
+                <span class="tag">สมองและระบบประสาท</span>
+            </div>
+        </article>
+
+        <article class="disease-card" data-category="brain">
+            <div class="card-top">
+                <div class="card-icon">🧠</div>
+                <div>
+                    <h3>โรคอัลไซเมอร์</h3>
+                    <span>Alzheimer's Disease</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เป็นโรคทางสมองที่เกี่ยวข้องกับการเปลี่ยนแปลงของเซลล์ประสาท ส่งผลต่อความจำและความสามารถในการคิด</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>หลงลืมเรื่องที่เพิ่งเกิดขึ้น</li>
+                    <li>สับสนเรื่องเวลาและสถานที่</li>
+                    <li>มีปัญหาในการทำกิจวัตรประจำวัน</li>
+                </ul>
+
+                <h4>แนวทางดูแล</h4>
+                <p>ส่งเสริมกิจกรรมกระตุ้นสมอง ออกกำลังกาย พักผ่อนให้เพียงพอ และพบแพทย์เมื่อมีความผิดปกติด้านความจำ</p>
+
+                <span class="tag">สมองและระบบประสาท</span>
+            </div>
+        </article>
+
+        <!-- KIDNEY -->
+        <article class="disease-card" data-category="kidney">
+            <div class="card-top">
+                <div class="card-icon">🫘</div>
+                <div>
+                    <h3>โรคไตเรื้อรัง</h3>
+                    <span>Chronic Kidney Disease</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เกิดจากการที่ไตสูญเสียความสามารถในการทำงานอย่างต่อเนื่องเป็นเวลานาน โดยมีสาเหตุสำคัญ เช่น เบาหวานและความดันโลหิตสูง</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>อ่อนเพลียและเบื่ออาหาร</li>
+                    <li>มีอาการบวมบริเวณขาหรือเท้า</li>
+                    <li>ปัสสาวะผิดปกติในบางราย</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>ควบคุมโรคประจำตัว ลดอาหารเค็ม หลีกเลี่ยงการใช้ยาแก้ปวดบางชนิดโดยไม่จำเป็น และตรวจสุขภาพไต</p>
+
+                <span class="tag">ไตและทางเดินปัสสาวะ</span>
+            </div>
+        </article>
+
+        <!-- OTHER -->
+        <article class="disease-card" data-category="other">
+            <div class="card-top">
+                <div class="card-icon">🩸</div>
+                <div>
+                    <h3>โรคเบาหวาน</h3>
+                    <span>Diabetes Mellitus</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h4>สาเหตุ</h4>
+                <p>เป็นภาวะที่ร่างกายมีระดับน้ำตาลในเลือดสูง เนื่องจากการสร้างอินซูลินไม่เพียงพอ หรือร่างกายตอบสนองต่ออินซูลินได้ไม่ดี</p>
+
+                <h4>อาการที่พบได้</h4>
+                <ul>
+                    <li>กระหายน้ำบ่อย</li>
+                    <li>ปัสสาวะบ่อย</li>
+                    <li>หิวบ่อยและน้ำหนักเปลี่ยนแปลง</li>
+                </ul>
+
+                <h4>แนวทางป้องกัน</h4>
+                <p>รับประทานอาหารที่เหมาะสม ออกกำลังกาย ควบคุมน้ำหนัก และตรวจระดับน้ำตาลในเลือดตามความเหมาะสม</p>
+
+                <span class="tag">โรคเกี่ยวกับระบบเผาผลาญ</span>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="no-result" id="noResult">
+        <h3>ไม่พบข้อมูลที่ค้นหา 🔍</h3>
+        <p>ลองค้นหาด้วยชื่อโรคหรือหมวดหมู่อื่น</p>
+    </div>
+
+    <!-- PREVENTION -->
+    <section class="knowledge-section">
+        <h2 class="section-title">แนวทางการดูแลสุขภาพและป้องกันโรค</h2>
+        <p class="section-description">
+            การดูแลสุขภาพในชีวิตประจำวันช่วยลดความเสี่ยงของโรคหลายชนิด
+        </p>
+
+        <div class="knowledge-box">
+            <div class="prevention-grid">
+
+                <div class="prevention-item">
+                    <div class="emoji">🥗</div>
+                    <h3>รับประทานอาหารที่มีประโยชน์</h3>
+                    <p>เลือกอาหารหลากหลาย เพิ่มผักและผลไม้ ลดอาหารหวาน มัน และเค็ม</p>
+                </div>
+
+                <div class="prevention-item">
+                    <div class="emoji">🏃</div>
+                    <h3>ออกกำลังกายสม่ำเสมอ</h3>
+                    <p>เคลื่อนไหวร่างกายอย่างเหมาะสม เพื่อส่งเสริมการทำงานของหัวใจและกล้ามเนื้อ</p>
+                </div>
+
+                <div class="prevention-item">
+                    <div class="emoji">😴</div>
+                    <h3>พักผ่อนให้เพียงพอ</h3>
+                    <p>นอนหลับอย่างเหมาะสมและรักษาเวลาการนอนให้สม่ำเสมอ</p>
+                </div>
+
+                <div class="prevention-item">
+                    <div class="emoji">🚭</div>
+                    <h3>หลีกเลี่ยงสิ่งเสี่ยง</h3>
+                    <p>งดสูบบุหรี่ หลีกเลี่ยงควันบุหรี่และจำกัดการดื่มแอลกอฮอล์</p>
+                </div>
+
+                <div class="prevention-item">
+                    <div class="emoji">🩺</div>
+                    <h3>ตรวจสุขภาพ</h3>
+                    <p>ตรวจสุขภาพตามช่วงวัยและความเสี่ยง เพื่อค้นหาความผิดปกติตั้งแต่ระยะแรก</p>
+                </div>
+
+                <div class="prevention-item">
+                    <div class="emoji">🧼</div>
+                    <h3>รักษาความสะอาด</h3>
+                    <p>ล้างมือให้สะอาดและดูแลสุขอนามัย เพื่อลดความเสี่ยงจากการติดเชื้อ</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WARNING -->
+    <section class="warning">
+        <h3>⚠️ ข้อควรทราบ</h3>
+        <p>
+            ข้อมูลในหน้านี้จัดทำขึ้นเพื่อการศึกษาและทำความเข้าใจเกี่ยวกับกายวิภาคศาสตร์
+            ไม่สามารถใช้แทนการวินิจฉัยหรือคำแนะนำจากแพทย์ได้
+            หากมีอาการผิดปกติควรปรึกษาบุคลากรทางการแพทย์
+            และหากมีอาการหน้าเบี้ยว แขนขาอ่อนแรง หรือพูดไม่ชัดอย่างเฉียบพลัน
+            ควรรีบขอความช่วยเหลือฉุกเฉินทันที
+        </p>
+    </section>
+
+    <!-- BACK -->
+    <section class="back-section">
+        <div class="back-box">
+            <h2>🧬 เรียนรู้ร่างกายมนุษย์ให้มากขึ้น</h2>
+            <p>
+                ความเข้าใจเกี่ยวกับอวัยวะและโรคต่าง ๆ
+                เป็นพื้นฐานสำคัญของการดูแลสุขภาพ
+            </p>
+            <a href="index.html" class="back-button">
+                ← กลับสู่หน้าหลัก
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    HUMAN ANATOMY 3D | เว็บไซต์สื่อการเรียนรู้กายวิภาคศาสตร์
+</footer>
+
+<script>
+let currentCategory = "all";
+
+function filterCategory(category, button) {
+    currentCategory = category;
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    searchDiseases();
+}
+
+function searchDiseases() {
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const cards = document.querySelectorAll(".disease-card");
+    let count = 0;
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchSearch = text.includes(search);
+        const matchCategory =
+            currentCategory === "all" ||
+            category === currentCategory;
+
+        if (matchSearch && matchCategory) {
+            card.style.display = "block";
+            count++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResult").style.display =
+        count === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

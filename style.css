@@ -1,0 +1,274 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f8fd;
+    color: #23445c;
+}
+
+/* HEADER */
+.header {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    box-shadow: 0 2px 12px #b9d8e8;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #126b9c;
+}
+
+.logo span {
+    color: #55b8e8;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #42647a;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #1687c9;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(120deg, #d9f0ff, #f5fbff);
+}
+
+.hero h1 {
+    font-size: 32px;
+    color: #075985;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #64869b;
+}
+
+/* MAIN */
+.container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 22px;
+}
+
+/* VIEWER */
+.viewer {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #9fc8df30;
+}
+
+.viewer-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e4eff6;
+}
+
+.viewer-header h2 {
+    color: #155b83;
+}
+
+.viewer-header span {
+    font-size: 12px;
+    background: #e3f5ff;
+    color: #1687c9;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+/* TABS */
+.tabs {
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.tabs button,
+.controls button {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    background: #e8f5fc;
+    color: #28749c;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tabs button:hover,
+.controls button:hover {
+    background: #cdeafa;
+}
+
+.tabs button.active {
+    background: #1687c9;
+    color: white;
+}
+
+/* 3D AREA */
+#model-viewer {
+    height: 570px;
+    background: radial-gradient(
+        circle,
+        #f8fdff,
+        #dceffa
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+#model-viewer canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #3984ad;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* CONTROLS */
+.controls {
+    padding: 15px;
+    border-top: 1px solid #e4eff6;
+    display: flex;
+    gap: 10px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px #9fc8df30;
+    height: fit-content;
+}
+
+.sidebar h2 {
+    color: #075985;
+    font-size: 21px;
+}
+
+.description {
+    color: #7894a6;
+    font-size: 14px;
+    margin: 10px 0 25px;
+}
+
+.sidebar h3 {
+    color: #28749c;
+    margin-bottom: 12px;
+}
+
+.organ-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 9px;
+    padding: 12px;
+    border: 1px solid #e0eff7;
+    background: #f4faff;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #315c77;
+    font-size: 14px;
+}
+
+.organ-btn:hover,
+.organ-btn.active {
+    background: #dff3ff;
+    border-color: #80c9ee;
+    color: #075985;
+}
+
+/* INFO */
+.organ-info {
+    margin-top: 25px;
+    padding: 17px;
+    background: #edf8ff;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.organ-info h3 {
+    margin-bottom: 10px;
+}
+
+.organ-info p {
+    font-size: 14px;
+    color: #57778b;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    color: #59829c;
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+@media(max-width:850px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    #model-viewer {
+        height: 450px;
+    }
+}
+
+@media(max-width:550px) {
+    .header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+}
+ 

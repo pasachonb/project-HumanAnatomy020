@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เปรียบเทียบอวัยวะ | Human Anatomy 3D</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Kanit',sans-serif;
+    background:#f2f8ff;
+    color:#203650;
+}
+
+header{
+    background:white;
+    padding:16px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    box-shadow:0 4px 20px #1e5a9610;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:#1676c8;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:#52677d;
+    font-size:14px;
+}
+
+nav a:hover,
+nav a.active{
+    color:#1685df;
+}
+
+.hero{
+    padding:55px 20px 40px;
+    text-align:center;
+    background:linear-gradient(135deg,#e2f3ff,#f8fbff);
+}
+
+.hero small{
+    color:#1685df;
+    letter-spacing:2px;
+}
+
+.hero h1{
+    font-size:clamp(27px,4vw,40px);
+    color:#174d7e;
+    margin:12px 0;
+}
+
+.hero p{
+    color:#70869c;
+    font-size:14px;
+}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:35px auto 70px;
+}
+
+.compare-grid{
+    display:grid;
+    grid-template-columns:1fr 55px 1fr;
+    gap:18px;
+    align-items:center;
+}
+
+.organ-card{
+    background:white;
+    border-radius:24px;
+    padding:22px;
+    box-shadow:0 12px 35px #2c68a015;
+    border:1px solid #e5f1fb;
+    min-width:0;
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    align-items:center;
+}
+
+.card-top span{
+    font-size:13px;
+    color:#7a91a8;
+}
+
+.number{
+    background:#e5f4ff;
+    color:#1685df;
+    padding:5px 13px;
+    border-radius:30px;
+    font-size:12px;
+}
+
+select{
+    width:100%;
+    padding:13px;
+    border:1px solid #d9eafa;
+    border-radius:12px;
+    font-family:inherit;
+    font-size:15px;
+    color:#245477;
+    background:#f7fbff;
+    cursor:pointer;
+    outline:none;
+}
+
+select:focus{
+    border-color:#4ba7ed;
+}
+
+/* พื้นที่แสดงภาพ GIF */
+.viewer{
+    height:310px;
+    width:100%;
+    margin-top:17px;
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    background:radial-gradient(
+        circle at 50% 40%,
+        #d9efff,
+        #f4f9ff 75%
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ภาพ GIF */
+.viewer img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:contain;
+    padding:10px;
+}
+
+.viewer-label{
+    position:absolute;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ffffffdf;
+    padding:5px 13px;
+    border-radius:20px;
+    color:#5e829f;
+    font-size:11px;
+    pointer-events:none;
+    white-space:nowrap;
+    z-index:2;
+}
+
+.organ-name{
+    text-align:center;
+    color:#176eae;
+    font-size:23px;
+    margin:17px 0 5px;
+}
+
+.organ-system{
+    text-align:center;
+    color:#8ba0b3;
+    font-size:13px;
+}
+
+.info-box{
+    background:#f5faff;
+    border-radius:15px;
+    padding:15px;
+    margin-top:15px;
+}
+
+.info-box h3{
+    color:#267bb7;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.info-box p{
+    font-size:13px;
+    color:#647d94;
+    line-height:1.8;
+}
+
+.vs{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#168ce4,#67c5f5);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    box-shadow:0 7px 20px #9ccdf0;
+}
+
+.compare-result{
+    margin-top:30px;
+    background:white;
+    border-radius:23px;
+    padding:27px;
+    box-shadow:0 10px 30px #2c68a010;
+}
+
+.result-title{
+    font-size:21px;
+    color:#176eae;
+    margin-bottom:18px;
+}
+
+.result-row{
+    display:grid;
+    grid-template-columns:150px 1fr 1fr;
+    gap:15px;
+    padding:15px 10px;
+    border-bottom:1px solid #edf3f9;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.result-row strong{
+    color:#317eaf;
+}
+
+.result-row div{
+    color:#637d94;
+}
+
+.similarity{
+    margin-top:25px;
+    background:linear-gradient(120deg,#e9f6ff,#f3f8ff);
+    padding:22px;
+    border-radius:18px;
+}
+
+.similarity h3{
+    color:#1676c8;
+    margin-bottom:8px;
+}
+
+.similarity p{
+    color:#627d95;
+    font-size:14px;
+    line-height:1.8;
+}
+
+footer{
+    background:#174d7e;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:13px;
+}
+
+@media(max-width:800px){
+
+    header{
+        justify-content:center;
+    }
+
+    nav{
+        justify-content:center;
+        gap:13px;
+    }
+
+    .compare-grid{
+        grid-template-columns:1fr;
+    }
+
+    .vs{
+        margin:auto;
+    }
+
+    .result-row{
+        grid-template-columns:1fr;
+        gap:4px;
+    }
+
+    .viewer{
+        height:270px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Human Anatomy 3D</div>
+
+    <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="anatomy.html">แบบจำลองร่างกายมนุษย์ 3 มิติ</a>
+        <a href="knowledge.html">ความรู้เกี่ยวกับร่างกาย</a>
+        <a href="compare.html">เปรียบเทียบอวัยวะ</a>
+        <a href="vocabulary.html">โรคในร่างกาย</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <small>INTERACTIVE LEARNING</small>
+    <h1>เปรียบเทียบอวัยวะในร่างกายมนุษย์</h1>
+    <p>เลือกอวัยวะเพื่อศึกษาและเปรียบเทียบรูปร่าง หน้าที่ และความแตกต่างผ่านภาพเคลื่อนไหว</p>
+</section>
+
+<main class="container">
+
+<div class="compare-grid">
+
+<!-- อวัยวะที่ 1 -->
+<section class="organ-card">
+
+    <div class="card-top">
+        <span>เลือกอวัยวะที่ 1</span>
+        <div class="number">ORGAN 01</div>
+    </div>
+
+    <select id="organ1">
+        <option value="brain">สมอง</option>
+        <option value="heart" selected>หัวใจ</option>
+        <option value="lungs">ปอด</option>
+        <option value="liver">ตับ</option>
+        <option value="stomach">กระเพาะอาหาร</option>
+        <option value="kidney">ไต</option>
+        <option value="pancreas">ตับอ่อน</option>
+        <option value="spleen">ม้าม</option>
+        <option value="small">ลำไส้เล็ก</option>
+        <option value="large">ลำไส้ใหญ่</option>
+        <option value="bladder">กระเพาะปัสสาวะ</option>
+    </select>
+
+    <div class="viewer" id="viewer1">
+        <div class="viewer-label">ภาพเคลื่อนไหว GIF</div>
+    </div>
+
+    <h2 class="organ-name" id="name1"></h2>
+    <p class="organ-system" id="system1"></p>
+
+    <div class="info-box">
+        <h3>ตำแหน่งที่อยู่</h3>
+        <p id="location1"></p>
+    </div>
+
+    <div class="info-box">
+        <h3>หน้าที่</h3>
+        <p id="function1"></p>
+    </div>
+
+</section>
+
+<div class="vs">VS</div>
+
+<!-- อวัยวะที่ 2 -->
+<section class="organ-card">
+
+    <div class="card-top">
+        <span>เลือกอวัยวะที่ 2</span>
+        <div class="number">ORGAN 02</div>
+    </div>
+
+    <select id="organ2">
+        <option value="brain">สมอง</option>
+        <option value="heart">หัวใจ</option>
+        <option value="lungs" selected>ปอด</option>
+        <option value="liver">ตับ</option>
+        <option value="stomach">กระเพาะอาหาร</option>
+        <option value="kidney">ไต</option>
+        <option value="pancreas">ตับอ่อน</option>
+        <option value="spleen">ม้าม</option>
+        <option value="small">ลำไส้เล็ก</option>
+        <option value="large">ลำไส้ใหญ่</option>
+        <option value="bladder">กระเพาะปัสสาวะ</option>
+    </select>
+
+    <div class="viewer" id="viewer2">
+        <div class="viewer-label">ภาพเคลื่อนไหว GIF</div>
+    </div>
+
+    <h2 class="organ-name" id="name2"></h2>
+    <p class="organ-system" id="system2"></p>
+
+    <div class="info-box">
+        <h3>ตำแหน่งที่อยู่</h3>
+        <p id="location2"></p>
+    </div>
+
+    <div class="info-box">
+        <h3>หน้าที่</h3>
+        <p id="function2"></p>
+    </div>
+
+</section>
+
+</div>
+
+<!-- ผลการเปรียบเทียบ -->
+<section class="compare-result">
+
+    <h2 class="result-title">ผลการเปรียบเทียบ</h2>
+
+    <div class="result-row">
+        <strong>ระบบร่างกาย</strong>
+        <div id="resultSystem1"></div>
+        <div id="resultSystem2"></div>
+    </div>
+
+    <div class="result-row">
+        <strong>รูปร่างและลักษณะ</strong>
+        <div id="resultShape1"></div>
+        <div id="resultShape2"></div>
+    </div>
+
+    <div class="result-row">
+        <strong>หน้าที่สำคัญ</strong>
+        <div id="resultFunction1"></div>
+        <div id="resultFunction2"></div>
+    </div>
+
+    <div class="similarity">
+        <h3>สิ่งที่เหมือนและแตกต่าง</h3>
+        <p id="similarityText"></p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    Human Anatomy 3D | สื่อการเรียนรู้กายวิภาคศาสตร์
+</footer>
+
+<script>
+
+/* ข้อมูลอวัยวะทั้ง 11 ชนิด */
+const organs = {
+
+    brain:{
+        name:'สมอง',
+        system:'ระบบประสาท',
+        location:'อยู่ภายในกะโหลกศีรษะ',
+        function:'ควบคุมการทำงานของร่างกาย ความคิด ความจำ และการเคลื่อนไหว',
+        shape:'มีสองซีกและมีรอยหยักบนผิวสมอง',
+        gif:'images/brain.gif'
+    },
+
+    heart:{
+        name:'หัวใจ',
+        system:'ระบบไหลเวียนโลหิต',
+        location:'อยู่บริเวณทรวงอกค่อนไปทางซ้าย',
+        function:'สูบฉีดเลือดไปเลี้ยงส่วนต่าง ๆ ของร่างกาย',
+        shape:'เป็นกล้ามเนื้อ มีหลอดเลือดใหญ่ต่ออยู่ด้านบน',
+        gif:'images/heart.gif'
+    },
+
+    lungs:{
+        name:'ปอด',
+        system:'ระบบหายใจ',
+        location:'อยู่ภายในทรวงอกทั้งสองข้าง',
+        function:'แลกเปลี่ยนก๊าซออกซิเจนและคาร์บอนไดออกไซด์',
+        shape:'มีปอดซ้ายและขวาพร้อมหลอดลมตรงกลาง',
+        gif:'images/lungs.gif'
+    },
+
+    liver:{
+        name:'ตับ',
+        system:'ระบบย่อยอาหาร',
+        location:'อยู่บริเวณช่องท้องด้านขวาบน',
+        function:'สร้างน้ำดี กำจัดสารพิษ และสะสมสารอาหาร',
+        shape:'เป็นก้อนขนาดใหญ่ มีสองกลีบ',
+        gif:'images/liver.gif'
+    },
+
+    stomach:{
+        name:'กระเพาะอาหาร',
+        system:'ระบบย่อยอาหาร',
+        location:'อยู่บริเวณช่องท้องส่วนบนค่อนไปทางซ้าย',
+        function:'เก็บอาหารและย่อยอาหารด้วยน้ำย่อยและกรด',
+        shape:'เป็นถุงกล้ามเนื้อโค้งคล้ายตัว J',
+        gif:'images/stomach.gif'
+    },
+
+    kidney:{
+        name:'ไต',
+        system:'ระบบขับถ่ายปัสสาวะ',
+        location:'อยู่ด้านหลังช่องท้องบริเวณเอวทั้งสองข้าง',
+        function:'กรองของเสียออกจากเลือดและสร้างปัสสาวะ',
+        shape:'มีรูปร่างคล้ายเมล็ดถั่วสองข้าง',
+        gif:'images/kidney.gif'
+    },
+
+    pancreas:{
+        name:'ตับอ่อน',
+        system:'ระบบย่อยอาหารและระบบต่อมไร้ท่อ',
+        location:'อยู่ด้านหลังกระเพาะอาหาร',
+        function:'สร้างเอนไซม์ย่อยอาหารและฮอร์โมนควบคุมน้ำตาล',
+        shape:'เป็นอวัยวะยาวและแบน',
+        gif:'images/pancreas.gif'
+    },
+
+    spleen:{
+        name:'ม้าม',
+        system:'ระบบน้ำเหลือง',
+        location:'อยู่บริเวณช่องท้องด้านซ้ายบน',
+        function:'ช่วยกรองเลือดและเกี่ยวข้องกับภูมิคุ้มกัน',
+        shape:'มีลักษณะคล้ายวงรี',
+        gif:'images/spleen.gif'
+    },
+
+    small:{
+        name:'ลำไส้เล็ก',
+        system:'ระบบย่อยอาหาร',
+        location:'อยู่บริเวณกลางช่องท้อง',
+        function:'ย่อยอาหารและดูดซึมสารอาหาร',
+        shape:'เป็นท่อยาวขดไปมา',
+        gif:'images/small.gif'
+    },
+
+    large:{
+        name:'ลำไส้ใหญ่',
+        system:'ระบบย่อยอาหาร',
+        location:'อยู่ล้อมรอบบริเวณลำไส้เล็ก',
+        function:'ดูดซึมน้ำและก่อตัวเป็นอุจจาระ',
+        shape:'เป็นท่อขนาดใหญ่ล้อมรอบลำไส้เล็ก',
+        gif:'images/large.gif'
+    },
+
+    bladder:{
+        name:'กระเพาะปัสสาวะ',
+        system:'ระบบขับถ่ายปัสสาวะ',
+        location:'อยู่บริเวณอุ้งเชิงกราน',
+        function:'เก็บสะสมปัสสาวะก่อนขับออกจากร่างกาย',
+        shape:'เป็นถุงกล้ามเนื้อคล้ายลูกโป่ง',
+        gif:'images/bladder.gif'
+    }
+
+};
+
+
+/* แสดงภาพและข้อมูลอวัยวะ */
+function showOrgan(side){
+
+    const key = document.getElementById('organ'+side).value;
+    const organ = organs[key];
+
+    const viewer = document.getElementById('viewer'+side);
+
+    viewer.innerHTML = `
+        <img
+            src="${organ.gif}"
+            alt="ภาพเคลื่อนไหว ${organ.name}"
+            loading="eager"
+        >
+
+        <div class="viewer-label">
+            ภาพเคลื่อนไหว GIF
+        </div>
+    `;
+
+    document.getElementById('name'+side).textContent = organ.name;
+
+    document.getElementById('system'+side).textContent = organ.system;
+
+    document.getElementById('location'+side).textContent = organ.location;
+
+    document.getElementById('function'+side).textContent = organ.function;
+
+    return organ;
+}
+
+
+/* ระบบเปรียบเทียบอวัยวะ */
+function update(){
+
+    const a = showOrgan(1);
+    const b = showOrgan(2);
+
+    document.getElementById('resultSystem1').textContent = a.system;
+    document.getElementById('resultSystem2').textContent = b.system;
+
+    document.getElementById('resultShape1').textContent = a.shape;
+    document.getElementById('resultShape2').textContent = b.shape;
+
+    document.getElementById('resultFunction1').textContent = a.function;
+    document.getElementById('resultFunction2').textContent = b.function;
+
+    let result = '';
+
+    if(a.name === b.name){
+
+        result = 'คุณเลือกอวัยวะชนิดเดียวกัน จึงมีลักษณะและหน้าที่เหมือนกัน';
+
+    }else{
+
+        result = `${a.name}ทำหน้าที่${a.function} ส่วน${b.name}ทำหน้าที่${b.function}`;
+
+        if(a.system === b.system){
+
+            result += ` ทั้งสองเป็นอวัยวะใน${a.system}เหมือนกัน`;
+
+        }else{
+
+            result += ' ทั้งสองอยู่ในระบบร่างกายที่แตกต่างกัน';
+
+        }
+
+    }
+
+    document.getElementById('similarityText').textContent = result;
+
+}
+
+
+/* เมื่อเลือกอวัยวะใหม่ */
+document.getElementById('organ1').addEventListener('change',update);
+
+document.getElementById('organ2').addEventListener('change',update);
+
+
+/* เริ่มต้นแสดงผล */
+update();
+
+</script>
+
+</body>
+</html>

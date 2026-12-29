@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ความรู้เกี่ยวกับร่างกายมนุษย์</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: #f4faff;
+    color: #24445f;
+}
+
+/* เมนู */
+header {
+    padding: 18px 8%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(35,100,150,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    color: #218bc4;
+}
+
+.logo span {
+    color: #24445f;
+}
+
+nav a {
+    text-decoration: none;
+    color: #45647b;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #159bd5;
+}
+
+/* หัวข้อ */
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(120deg, #e3f5ff, #f8fcff, #d9f1ff);
+}
+
+.hero span {
+    display: inline-block;
+    background: #d5f0ff;
+    color: #168ac0;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #164d70;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #71899b;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* เนื้อหา */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 29px;
+    color: #164d70;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #7890a2;
+}
+
+/* การ์ดความรู้ */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(40,100,140,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(40,100,140,0.13);
+}
+
+.card-top {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+    background: linear-gradient(135deg, #d7f1ff, #edf9ff);
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-content h3 {
+    color: #218bc4;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #71899b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.more-btn {
+    border: none;
+    background: #e2f5ff;
+    color: #168bc5;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.more-btn:hover {
+    background: #168bc5;
+    color: white;
+}
+
+/* กล่องรายละเอียด */
+.detail {
+    display: none;
+    margin-top: 15px;
+    padding: 18px;
+    background: #f0f9ff;
+    border-left: 4px solid #29a6dc;
+    border-radius: 8px;
+    color: #45647b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.detail.show {
+    display: block;
+}
+
+/* ปุ่มไปหน้าโมเดล */
+.bottom {
+    text-align: center;
+    margin: 10px 8% 70px;
+    padding: 50px 20px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #168bc5, #55c1e9);
+    color: white;
+}
+
+.bottom h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.bottom p {
+    margin-bottom: 23px;
+    color: #e8f8ff;
+}
+
+.bottom a {
+    display: inline-block;
+    background: white;
+    color: #168bc5;
+    padding: 13px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.bottom a:hover {
+    background: #e5f7ff;
+}
+
+/* ท้ายเว็บ */
+footer {
+    background: #164d70;
+    color: #d9effb;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+@media (max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- เมนู -->
+<header>
+    <div class="logo">HUMAN <span>ANATOMY</span></div>
+
+   <nav>
+            <a href="index.html">หน้าหลัก</a>
+            <a href="anatomy.html">แบบจำลองร่างกายมนุษย์ 3 มิติ</a>
+            <a href="knowledge.html">ความรู้เกี่ยวกับร่างกาย</a>
+            <a href="compare.html">เปรียบเทียบอวัยวะ</a>
+            <a href="vocabulary.html">โรคในร่างกาย</a>
+        </nav>
+</header>
+
+<!-- ส่วนหัว -->
+<section class="hero">
+    <span>HUMAN BODY KNOWLEDGE</span>
+
+    <h1>ความรู้เกี่ยวกับร่างกายมนุษย์</h1>
+
+    <p>
+        เรียนรู้ระบบต่าง ๆ ภายในร่างกายมนุษย์
+        พร้อมทำความเข้าใจหน้าที่ของอวัยวะแต่ละส่วน
+    </p>
+</section>
+
+<!-- เนื้อหาความรู้ -->
+<div class="container">
+
+    <div class="section-title">
+        <h2>ระบบต่าง ๆ ของร่างกาย</h2>
+        <p>เลือกหัวข้อที่สนใจเพื่ออ่านรายละเอียดเพิ่มเติม</p>
+    </div>
+
+    <div class="cards">
+
+        <!-- ระบบประสาท -->
+        <div class="card">
+            <div class="card-top">🧠</div>
+            <div class="card-content">
+                <h3>1. ระบบประสาท</h3>
+                <p>
+                    ระบบที่ทำหน้าที่ควบคุมและประสานงานการทำงาน
+                    ของส่วนต่าง ๆ ภายในร่างกาย
+                </p>
+
+                <button class="more-btn" onclick="toggleDetail('brain')">
+                    อ่านเพิ่มเติม +
+                </button>
+
+                <div class="detail" id="brain">
+                    **อวัยวะสำคัญ:** สมอง ไขสันหลัง และเส้นประสาท<br>
+                    **หน้าที่:** รับข้อมูลจากสิ่งแวดล้อม ประมวลผล
+                    ควบคุมการเคลื่อนไหว ความคิด ความจำ และการตอบสนอง
+                    ของร่างกาย
+                </div>
+            </div>
+        </div>
+
+        <!-- ระบบหายใจ -->
+        <div class="card">
+            <div class="card-top">🫁</div>
+            <div class="card-content">
+                <h3>2. ระบบหายใจ</h3>
+                <p>
+                    ระบบที่ช่วยนำออกซิเจนเข้าสู่ร่างกาย
+                    และกำจัดก๊าซคาร์บอนไดออกไซด์
+                </p>
+
+                <button class="more-btn" onclick="toggleDetail('lung')">
+                    อ่านเพิ่มเติม +
+                </button>
+
+                <div class="detail" id="lung">
+                    <b>อวัยวะสำคัญ:</b> จมูก หลอดลม และปอด<br>
+                    <b>หน้าที่:</b> รับอากาศเข้าสู่ปอด แลกเปลี่ยนก๊าซ
+                    โดยนำออกซิเจนเข้าสู่เลือด และขับคาร์บอนไดออกไซด์ออก
+                </div>
+            </div>
+        </div>
+
+        <!-- ระบบไหลเวียนเลือด -->
+        <div class="card">
+            <div class="card-top">❤️</div>
+            <div class="card-content">
+                <h3>3. ระบบไหลเวียนเลือด</h3>
+                <p>
+                    ระบบที่ทำหน้าที่ลำเลียงเลือด ออกซิเจน
+                    และสารอาหารไปยังส่วนต่าง ๆ ของร่างกาย
+                </p>
+
+                <button class="more-btn" onclick="toggleDetail('heart')">
+                    อ่านเพิ่มเติม +
+                </button>
+
+                <div class="detail" id="heart">
+                    <b>อวัยวะสำคัญ:</b> หัวใจ เลือด และหลอดเลือด<br>
+                    <b>หน้าที่:</b> หัวใจสูบฉีดเลือดไปทั่วร่างกาย
+                    เพื่อส่งออกซิเจนและสารอาหารไปเลี้ยงเซลล์
+                </div>
+            </div>
+        </div>
+
+        <!-- ระบบย่อยอาหาร -->
+        <div class="card">
+            <div class="card-top">🍽️</div>
+            <div class="card-content">
+                <h3>4. ระบบย่อยอาหาร</h3>
+                <p>
+                    ระบบที่ทำหน้าที่ย่อยอาหารให้มีขนาดเล็กลง
+                    เพื่อให้ร่างกายสามารถดูดซึมสารอาหารได้
+                </p>
+
+                <button class="more-btn" onclick="toggleDetail('stomach')">
+                    อ่านเพิ่มเติม +
+                </button>
+
+                <div class="detail" id="stomach">
+                    <b>อวัยวะสำคัญ:</b> ปาก หลอดอาหาร กระเพาะอาหาร
+                    ลำไส้เล็ก และลำไส้ใหญ่<br>
+                    <b>หน้าที่:</b> ย่อยอาหาร ดูดซึมสารอาหารและน้ำ
+                    รวมถึงขับกากอาหารออกจากร่างกาย
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- เชื่อมไปหน้า 2 -->
+<section class="bottom">
+    <h2>อยากเห็นอวัยวะจริงในรูปแบบ 3 มิติไหม?</h2>
+    <p>ลองสำรวจร่างกายมนุษย์ผ่านโมเดล 3 มิติได้เลย</p>
+
+    <a href="compare.html">ไปหน้าเทียบอวัยวะ →</a>
+</section>
+
+<!-- ท้ายเว็บ -->
+<footer>
+    <p>HUMAN ANATOMY 3D</p>
+    <p>เว็บไซต์สื่อการเรียนรู้กายวิภาคศาสตร์</p>
+</footer>
+
+<script>
+function toggleDetail(id) {
+    const detail = document.getElementById(id);
+    detail.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
